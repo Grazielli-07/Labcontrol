@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block heading %}Equipamentos{% endblock %}{% block content %}
+<div class="columns"><section class="panel"><h3>Catálogo e disponibilidade</h3><table><tr><th>Equipamento</th><th>Categoria</th><th>Controle</th><th>Disponível</th></tr>
+{% for e in equipamentos %}<tr><td>{{ e[1] }}</td><td>{{ e[2] }}</td><td>{{ e[3] }}</td><td><b>{{ e[4] }}</b></td></tr>{% else %}<tr><td colspan="4">Sem equipamentos.</td></tr>{% endfor %}</table></section>
+<section class="panel"><h3>Novo equipamento</h3><form method="post" action="{{ url_for('novo_equipamento') }}">
+<label>Nome<input name="nome" required></label><label>Categoria<select name="id_categoria">{% for c in categorias %}<option value="{{ c[0] }}">{{ c[1] }}</option>{% endfor %}</select></label>
+<label>Tipo<select name="tipo_controle"><option value="QUANTIDADE">Por quantidade</option><option value="INDIVIDUAL">Individual</option></select></label>
+<label>Quantidade<input type="number" min="1" name="quantidade" value="1"></label><label>Patrimônios (um por linha)<textarea name="patrimonios" rows="4"></textarea></label><button class="btn">Cadastrar</button></form></section></div>{% endblock %}

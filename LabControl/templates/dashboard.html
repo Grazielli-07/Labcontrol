@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Dashboard | LabControl{% endblock %}{% block heading %}Dashboard{% endblock %}
+{% block content %}<section class="hero"><div><small>PAINEL DE CONTROLE</small><h2>Bem-vindo ao LabControl</h2><p>Acompanhe os equipamentos e empréstimos do laboratório.</p></div><a class="btn light" href="{{ url_for('novo_emprestimo') }}">+ Novo empréstimo</a></section>
+<section class="stats">{% for label,val in [('Equipamentos',stats[0]),('Usuários',stats[1]),('Empréstimos ativos',stats[2]),('Devolvidos',stats[3])] %}<article><span>{{ label }}</span><strong>{{ val }}</strong></article>{% endfor %}</section>
+<section class="panel"><h3>Empréstimos recentes</h3><table><tr><th>Código</th><th>Usuário</th><th>Data</th><th>Prevista</th><th>Status</th></tr>
+{% for e in recentes %}<tr><td>#{{ e[0] }}</td><td>{{ e[1] }}</td><td>{{ e[2].strftime('%d/%m/%Y') }}</td><td>{{ e[3].strftime('%d/%m/%Y') }}</td><td>{{ e[4] }}</td></tr>{% else %}<tr><td colspan="5">Nenhum empréstimo.</td></tr>{% endfor %}</table></section>{% endblock %}

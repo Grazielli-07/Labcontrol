@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block heading %}Novo empréstimo{% endblock %}{% block content %}<section class="panel formwide"><h3>Registrar empréstimo</h3><p>Selecione os itens. A aprovação ocorre automaticamente conforme a disponibilidade.</p><form method="post">
+<label>Usuário<select name="id_usuario" required><option value="">Selecione</option>{% for u in usuarios %}<option value="{{ u[0] }}">{{ u[1] }} — {{ u[2] }}</option>{% endfor %}</select></label>
+<label>Devolução prevista<input type="date" name="data_prevista" min="{{ data_minima }}" value="{{ data_sugerida }}" required></label><h3>Equipamentos</h3>
+<div class="choices">{% for e in equipamentos %}<div class="choice"><span><b>{{ e[1] }}</b><small>{{ e[2] }} · {{ e[3] }} disponíveis</small></span><label>Qtd.<input type="number" min="0" max="{{ e[3] }}" name="qtd_{{ e[0] }}" value="0"></label></div>{% else %}<p>Sem itens disponíveis.</p>{% endfor %}</div>
+<label>Observação<textarea name="observacao" rows="3"></textarea></label><button class="btn">Efetivar empréstimo</button></form></section>{% endblock %}

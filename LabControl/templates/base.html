@@ -1,0 +1,9 @@
+<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}LabControl{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static',filename='css/style.css') }}"></head>
+<body><aside class="sidebar"><a class="brand" href="{{ url_for('dashboard') }}">◈ LabControl</a><small>GERENCIAMENTO</small>
+<a href="{{ url_for('dashboard') }}">Dashboard</a><a href="{{ url_for('equipamentos') }}">Equipamentos</a>
+<a href="{{ url_for('usuarios') }}">Usuários</a><a href="{{ url_for('emprestimos') }}">Empréstimos</a>
+<a href="{{ url_for('historico') }}">Histórico</a></aside>
+<main><header><div><small>GESTÃO DE LABORATÓRIO</small><h1>{% block heading %}Dashboard{% endblock %}</h1></div><b>LC</b></header>
+{% with msgs=get_flashed_messages(with_categories=true) %}{% for cat,msg in msgs %}<div class="alert {{ cat }}">{{ msg }}</div>{% endfor %}{% endwith %}
+{% block content %}{% endblock %}<footer>LabControl · Projeto acadêmico de PBD</footer></main></body></html>
